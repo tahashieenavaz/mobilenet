@@ -2,6 +2,7 @@ import torch
 import inspect
 from typing import Literal
 from typing import Type
+from .NormalizationModule import NormalizationModule
 
 
 class DepthWiseConvolution(torch.nn.Module):
@@ -26,12 +27,7 @@ class DepthWiseConvolution(torch.nn.Module):
             ),
         )
 
-        if normalization == "batch":
-            self.normalization = torch.nn.BatchNorm2d(in_channels)
-        elif normalization == "layer":
-            self.normalization = torch.nn.GroupNorm(1, in_channels)
-        elif normalization == "group":
-            self.normalization = torch.nn.GroupNorm(in_channels // 16, in_channels)
+        self.normalization = NormalizationModule(normalization, in_channels)
 
         if "inplace" in inspect.signature(activation).parameters:
             self.activation = self.activation(inplace=True)

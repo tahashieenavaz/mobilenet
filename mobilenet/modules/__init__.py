@@ -1,1 +1,2 @@
 from .DepthWiseConvolution import DepthWiseConvolution
+from .NormalizationModule import NormalizationModule
